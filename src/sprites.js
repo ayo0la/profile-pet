@@ -32,7 +32,7 @@ export const PETS = {
   boots: {
     name: 'Boots',
     blurb: 'a football',
-    palette: { o: '#1d1d1d', W: '#f7f7f7', K: '#2a2a2a', s: '#c9c9c9', g: '#ffd700', h: '#b8860b' },
+    palette: { o: '#9a9a9a', W: '#f7f7f7', K: '#2a2a2a', s: '#c9c9c9', g: '#ffd700', h: '#b8860b' },
     ink: '#1d1d1d',
     grid: [
       '................',

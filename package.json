@@ -1,0 +1,10 @@
+{
+  "name": "profile-pet",
+  "version": "0.1.0",
+  "description": "A pixel pet for your GitHub profile that lives off your contributions",
+  "type": "module",
+  "bin": { "profile-pet": "bin/cli.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

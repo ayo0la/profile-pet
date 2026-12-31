@@ -1,0 +1,35 @@
+name: Profile Pet
+description: A pixel pet for your GitHub profile that lives off your contributions
+branding:
+  icon: heart
+  color: yellow
+inputs:
+  user:
+    description: GitHub username the pet belongs to
+    default: ${{ github.repository_owner }}
+  pet:
+    description: 'Which pet: facet, boots or mochi'
+    default: facet
+  name:
+    description: What to call your pet (defaults to the pet's own name)
+    default: ''
+  out:
+    description: Where to write the SVG
+    default: pet.svg
+  token:
+    description: GitHub token used to read the contribution calendar
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        PET_USER: ${{ inputs.user }}
+        PET_KIND: ${{ inputs.pet }}
+        PET_NAME: ${{ inputs.name }}
+        PET_OUT: ${{ inputs.out }}
+      run: |
+        args=(--user "$PET_USER" --pet "$PET_KIND" --out "$PET_OUT")
+        if [ -n "$PET_NAME" ]; then args+=(--name "$PET_NAME"); fi
+        node "${{ github.action_path }}/bin/cli.js" "${args[@]}"

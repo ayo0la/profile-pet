@@ -37,7 +37,6 @@ export function renderCard(state, { pet: petKey = 'facet', name } = {}) {
   const eyes = facePx.filter(([x, y]) => eyeRows.has(y) && (x === pet.eyes[0][0] || x === pet.eyes[1][0]))
   const rest = facePx.filter((p) => !eyes.includes(p))
   const rect = ([x, y, c]) => `<rect x="${x * P}" y="${y * P}" width="${P}" height="${P}" fill="${c}"/>`
-  const eyeCy = (pet.eyes[0][1] + 1) * P
 
   const extras = {
     asleep: `<g class="zz" fill="#9bdcff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="700"><text class="z1" x="150" y="48" font-size="18">z</text><text class="z2" x="166" y="30" font-size="24">Z</text></g>`,
@@ -70,7 +69,7 @@ export function renderCard(state, { pet: petKey = 'facet', name } = {}) {
 @keyframes shadow-content{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.94)}}
 @keyframes shadow-happy{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8)}}
 @keyframes shadow-fire{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes float{0%{opacity:0;transform:translate(0,8px)}40%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
 @keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.9,1.15)}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
@@ -83,7 +82,7 @@ export function renderCard(state, { pet: petKey = 'facet', name } = {}) {
 <g class="pet" shape-rendering="crispEdges">
 ${pixels(pet.grid, pet.palette, P)}
 ${rest.map(rect).join('')}
-<g class="eyes" style="transform-origin:80px ${eyeCy}px">${eyes.map(rect).join('')}</g>
+<g class="eyes">${eyes.map(rect).join('')}</g>
 </g>
 ${extras}
 </g>
